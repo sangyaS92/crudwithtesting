@@ -22,7 +22,7 @@ public class ProductController {
     ProductService productService;
 
     @RequestMapping(value   = "/products", method  = RequestMethod.GET)
-    public  ResponseEntity<List<UnifiedProduct>> retrieveProducts(@RequestParam(value = "product_type", required = false)  String productType){
+    public  ResponseEntity<List<UnifiedProduct>> retrieveProducts(@RequestParam(value = "type", required = false)  String productType){
       return  ResponseEntity.ok( productService.retrieveProductData(Optional.ofNullable(productType)));
     }
 }

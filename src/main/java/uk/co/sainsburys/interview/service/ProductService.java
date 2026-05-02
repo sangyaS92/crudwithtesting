@@ -29,8 +29,6 @@ public class ProductService {
             Map<Integer, ProductPrice> pricesById = productPriceSet.stream()
                     .collect(Collectors.toMap(ProductPrice::productUid, p -> p));
             combined = productList.stream()
-                    .filter(d -> productType.isEmpty() ||
-                            d.productType().equalsIgnoreCase(productType.get()))
                     .filter(d -> pricesById.containsKey(d.productUid()))
                     .map(d -> {
                         ProductPrice p = pricesById.get(d.productUid());
@@ -38,6 +36,12 @@ public class ProductService {
                                 p.unitPriceMeasure(),p.unitPriceMeasureAmount());
                     })
                     .collect(Collectors.toList());
+
+            if (productType.isPresent()) {
+                combined = combined.stream()
+                        .filter(d -> d.productType().equalsIgnoreCase(productType.get()))
+                        .collect(Collectors.toList());
+            }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
